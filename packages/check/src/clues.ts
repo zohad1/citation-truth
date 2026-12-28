@@ -68,7 +68,8 @@ export function findClues(claim: string, page: string): Clues {
   const plainPage = page.replace(/(?<=\d),(?=\d)/g, '');
 
   const claimNumbers = numbers(claim);
-  const lostNumbers = claimNumbers.filter((number) => !plainPage.includes(number));
+  // Commas between digits do not matter.
+  const lostNumbers = claimNumbers.filter((n) => !plainPage.includes(n.replaceAll(',', '')));
   const claimNames = names(claim).filter((name) => words(name)[0]);
   const isOn = (set: Set<string>) => (name: string) => set.has(words(name)[0] as string);
   const lostNames = claimNames.filter((name) => !isOn(pageSet)(name));

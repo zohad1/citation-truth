@@ -28,6 +28,8 @@ export function judge(claim: string, page: string): Judgement {
   const { values, best, missing } = findClues(claim, page);
   const full = chance(values, weights.full);
   const some = chance(values, weights.some);
-  const verdict = some < 0.5 ? 'off' : full < 0.5 ? 'loose' : 'holds';
+  // A page cannot fully support a name or a number that it never mentions.
+  const isFull = full >= 0.5 && missing.length === 0;
+  const verdict = some < 0.5 ? 'off' : isFull ? 'holds' : 'loose';
   return { verdict, passage: best.passage, missing, full, some };
 }
