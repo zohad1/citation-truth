@@ -29,6 +29,13 @@ describe('the judge', () => {
     expect(missing).toEqual(['98.2', 'Boston']);
   });
 
+  test('never fully supports a name that is not on the page', () => {
+    const long = `${page} Gustave Eiffel was a French engineer. He was born in Dijon in 1832.`;
+    const { verdict, missing } = judge('Gustave Eiffel was born on Mars.', long);
+    expect(missing).toEqual(['Mars']);
+    expect(verdict).not.toBe('holds');
+  });
+
   test('a comma in a number does not matter', () => {
     expect(judge('Some 1250 people swim there.', page).missing).toEqual([]);
     expect(judge('Some 1,250 people swim there.', page).missing).toEqual([]);

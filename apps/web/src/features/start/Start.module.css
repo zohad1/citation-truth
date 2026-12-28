@@ -1,0 +1,153 @@
+.start {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 44px clamp(30px, 5vw, 90px);
+  width: 100%;
+  max-width: 1360px;
+  padding: clamp(24px, 6vh, 70px) clamp(18px, 4vw, 64px) 30px;
+  margin: 0 auto;
+}
+
+.title {
+  align-self: center;
+}
+
+.title h1 {
+  font-family: var(--label);
+  font-size: clamp(70px, 10.4vw, 160px);
+  font-weight: 700;
+  line-height: 0.84;
+  letter-spacing: -0.02em;
+}
+
+.title em {
+  color: var(--red);
+}
+
+.title svg {
+  display: block;
+  width: min(100%, 560px);
+  margin: 2px 0 8px;
+}
+
+.title path {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-width: 5;
+}
+
+.title p {
+  max-width: 27em;
+  font-size: 1.25em;
+  text-wrap: balance;
+}
+
+/* A label of white cloth, sewn on. */
+.cloth {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  align-self: center;
+  padding: 26px;
+  background: var(--cloth);
+  outline: 2px dashed var(--red);
+  outline-offset: -10px;
+  border-radius: 4px;
+}
+
+.cloth label {
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.cloth textarea {
+  width: 100%;
+  height: 230px;
+  padding: 12px 14px;
+  resize: vertical;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.cloth [role="alert"] {
+  font-weight: 600;
+  color: var(--red);
+}
+
+.cloth button {
+  justify-self: start;
+}
+
+.examples {
+  grid-column: 1 / -1;
+}
+
+.examples h2 {
+  margin-bottom: 16px;
+  font-size: 1.1em;
+  font-weight: 700;
+}
+
+.examples ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.examples a {
+  display: block;
+  text-decoration: none;
+  transition: transform 160ms ease-out;
+}
+
+.examples a:hover {
+  transform: translateY(-6px) rotate(-0.7deg);
+}
+
+.examples strong {
+  display: grid;
+  place-content: center;
+  min-height: 4.2em;
+  font-family: var(--label);
+  font-size: 1.28em;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.from {
+  display: block;
+  width: fit-content;
+  padding: 3px 12px;
+  margin: 12px auto;
+  font-weight: 650;
+  color: var(--ink);
+  background: var(--cloth);
+  border-radius: 3px;
+}
+
+@media (max-width: 1000px) {
+  .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .examples ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .examples ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .examples strong {
+    min-height: 2.6em;
+  }
+}

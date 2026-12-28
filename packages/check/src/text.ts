@@ -24,9 +24,9 @@ export function words(text: string): string[] {
     .map((word) => (word.length > 4 ? word.replace(/(ing|ed|es|s|ly)$/, '') : word));
 }
 
-/** Years, amounts and other numbers. Commas between digits do not matter. */
+/** Years, amounts and other numbers, as they are written. */
 export function numbers(text: string): string[] {
-  return (text.match(/\d[\d.,]*\d|\d/g) ?? []).map((number) => number.replaceAll(',', ''));
+  return text.match(/\d[\d.,]*\d|\d/g) ?? [];
 }
 
 /** Words with a capital that do not start a sentence. */
@@ -56,6 +56,8 @@ export interface Ranked {
   passage: string;
   /** From 0 to 1: the share of the claim's words, where rare words count more. */
   score: number;
+  /** The number of its first sentence. */
+  start: number;
 }
 
 /** The passages that share most with a claim, best first. */
@@ -67,13 +69,16 @@ export function rank(claim: string, pieces: string[]): Ranked[] {
     return Math.log(1 + (pieces.length + 1) / (known + 0.5));
   });
   const total = weights.reduce((sum, weight) => sum + weight, 0) || 1;
-  return sets
-    .map((set, i) => {
-      const shared = wanted.reduce(
-        (sum, word, k) => sum + (set.has(word) ? (weights[k] ?? 0) : 0),
-        0,
-      );
-      return { passage: pieces[i] as string, score: shared / total };
-    })
-    .sort((a, b) => b.score - a.score);
+  return (
+    sets
+      .map((set, i) => {
+        const shared = wanted.reduce(
+          (sum, word, k) => sum + (set.has(word) ? (weights[k] ?? 0) : 0),
+          0,
+        );
+        return { passage: pieces[i] as string, score: shared / total, start: i };
+      })
+      // Of equal pieces, the last one starts closest to the words that matter.
+      .sort((a, b) => b.score - a.score || b.start - a.start)
+  );
 }
