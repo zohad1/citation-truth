@@ -33,14 +33,12 @@ function decode({ type, body }: Download): string {
 
 const BLOCKS = 'p,li,h1,h2,h3,h4,h5,h6,tr,div,section,article,blockquote,pre,dt,dd,figcaption,br';
 
+/** Not part of the text. The last two are footnote marks and edit links of Wikipedia. */
+const JUNK = 'script,style,noscript,template,svg,sup.reference,.mw-editsection';
+
 /** Text with a line for each block. Otherwise the cells and paragraphs would run together. */
 function textOf(html: string): string {
   const { document } = parseHTML(`<!doctype html><html><body>${html}</body></html>`);
-  for (const junk of document.querySelectorAll(
-    'script,style,noscript,template,svg,sup.reference,.mw-editsection',
-  )) {
-    junk.remove();
-  }
   for (const block of document.querySelectorAll(BLOCKS)) block.append('\n');
   for (const cell of document.querySelectorAll('td,th')) cell.append(' ');
   return tidy(document.body.textContent ?? '');
@@ -49,6 +47,7 @@ function textOf(html: string): string {
 function fromHtml(html: string): Extract {
   const { document } = parseHTML(html);
   const title = tidy(document.title ?? '');
+  for (const junk of document.querySelectorAll(JUNK)) junk.remove();
   const whole = document.body?.innerHTML ?? '';
   // The library changes the document, so the whole page was copied before.
   const article = new Readability(document as unknown as Document).parse();
