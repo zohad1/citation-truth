@@ -1,3 +1,4 @@
+import { pipeline, Readable } from 'node:stream';
 import { describe, expect, test, vi } from 'vitest';
 import { createApp } from '../src/app.ts';
 import { createArchive } from '../src/archive.ts';
@@ -8,6 +9,10 @@ import { html, LINE, site } from './site.ts';
 
 const download = createDownloader((ip) => ip === '127.0.0.1', 1500);
 const nobody = async () => null;
+
+function* endless() {
+  while (true) yield 'x'.repeat(65_536);
+}
 
 describe('reading a page', async () => {
   const home = await site({
@@ -36,8 +41,8 @@ describe('reading a page', async () => {
     '/circle': (_, response) => response.writeHead(302, { location: '/circle' }).end(),
     '/endless': (_, response) => {
       response.writeHead(200, { 'content-type': 'text/html' });
-      const more = () => response.write('x'.repeat(65_536), () => response.destroyed || more());
-      more();
+      // Stops by itself when the reader hangs up.
+      pipeline(Readable.from(endless()), response, () => {});
     },
   });
   const read = createReader(download, nobody);
