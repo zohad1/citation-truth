@@ -1,0 +1,96 @@
+:root {
+  /* A haberdasher's drawer: mint lining, white cloth, and thread in strong colours. */
+  --lining: #cde3d8;
+  --cloth: #fdfdfb;
+  --ink: #1b1a2b;
+  --soft: #4b4c5e;
+  --line: #9fc0b0;
+  --red: #b51b30;
+
+  --label: "Bodoni Moda Variable", "Bodoni 72", Didot, serif;
+  --body: "Schibsted Grotesk Variable", system-ui, sans-serif;
+
+  color: var(--ink);
+  background: var(--lining);
+  font: 18px / 1.5 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.button {
+  min-height: 46px;
+  padding: 0 22px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.button:hover:enabled {
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.button[data-plain] {
+  color: var(--ink);
+  background: transparent;
+}
+
+.button[data-plain]:hover:enabled {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    /* biome-ignore-start lint/complexity/noImportantStyles: must beat every component style */
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    /* biome-ignore-end lint/complexity/noImportantStyles: end of override */
+  }
+}

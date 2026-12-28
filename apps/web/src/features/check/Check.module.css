@@ -1,0 +1,36 @@
+.check {
+  width: 100%;
+  max-width: 1400px;
+  padding: 18px clamp(18px, 4vw, 64px) 30px;
+  margin: 0 auto;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(50px, 8vw, 130px);
+  align-items: start;
+}
+
+.sources {
+  display: grid;
+  gap: 26px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (max-width: 900px) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 60px;
+  }
+
+  /* Only the card in use, always in reach. */
+  .sources {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+  }
+}

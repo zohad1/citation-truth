@@ -1,0 +1,16 @@
+{
+  "id": "congress",
+  "question": "what are the duties of each type of congressional staff",
+  "engine": "Neeva",
+  "year": 2023,
+  "text": "The chief of staff or administrative assistant is responsible for evaluating the political outcomes of legislative proposals and constituent requests.[1]The legislative director, legislative counsel, tax counsel, or senior legislative assistant monitors the legislative schedule and makes recommendations regarding issues.[1]The communications director or press secretary is responsible for building and maintaining open and effective lines of communication between the member and constituents and the general public.[1]The scheduler is responsible for apportioning a member’s time among the many demands of congressional responsibilities and constituent requests.[1]\n\nSources:\n[1] https://www.house.gov/the-house-explained/officers-and-organizations",
+  "pages": [
+    {
+      "state": "read",
+      "url": "https://www.house.gov/the-house-explained/officers-and-organizations",
+      "title": "Officers and Organizations of the House",
+      "text": "Image\nIn addition to the members and their staffs, there are many other individuals working for the House of Representatives. The staff of the officers, officials and other organization all work to support the legislative work of the member and committee offices."
+    }
+  ],
+  "people": ["off", "off", "off", "off"]
+}
