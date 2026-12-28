@@ -1,0 +1,45 @@
+.card {
+  position: relative;
+  color: #fff;
+}
+
+.end {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 34px;
+  margin: 0 0 -1px;
+  fill: var(--yarn);
+}
+
+.head {
+  position: relative;
+  padding: 0 16px 14px;
+  margin: 0 5.625% -1px;
+  background: var(--yarn);
+}
+
+/* Threads lie side by side, each with a light and a dark edge. */
+.waist {
+  position: relative;
+  padding: 14px 16px;
+  margin: 0 calc(5.625% - 5px);
+  background:
+    repeating-linear-gradient(
+      rgb(255 255 255 / 22%) 0 1px,
+      transparent 1px 3px,
+      rgb(0 0 0 / 28%) 3px 4px
+    ),
+    var(--yarn);
+  border-radius: 5px;
+}
+
+.waist + .end {
+  margin: -1px 0 0;
+}
+
+@media (max-width: 900px) {
+  .end {
+    height: 22px;
+  }
+}
