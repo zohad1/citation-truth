@@ -13,6 +13,8 @@ export interface Row {
   statement: string;
   source_text: string;
   source_url: string;
+  source_title: string | null;
+  source_content_title: string | null;
   source_localized_evidence: string | null;
   source_supports_statement: 'complete_support' | 'partial_support' | 'no_support';
 }
