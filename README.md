@@ -2,6 +2,8 @@
 
 **AI answers come with links. Pull one, and see whether the page really says it.** Every claim is sewn to its source. A good thread holds, a weak one hangs loose, and a false one comes off.
 
+**[Open citation-truth.vercel.app](https://citation-truth.vercel.app)**
+
 [![CI](https://github.com/zohad1/citation-truth/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/zohad1/citation-truth/actions/workflows/ci.yml)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-b51b30)](LICENSE)
 
