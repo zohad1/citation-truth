@@ -57,6 +57,8 @@ A server that opens any address can be tricked into opening things inside its ow
 - 8 MB and 12 seconds are the limit.
 - Addresses are not written to the log. Pages are kept in memory for ten minutes.
 
-## Before it goes online
+## Online
 
-`vercel.json` describes the site only. The server is a normal Node program and has to run somewhere too, with `/api` pointing to it. Behind a proxy, Fastify needs [`trustProxy`](https://fastify.dev/docs/latest/Reference/Server/#trustproxy), or all visitors share one limit.
+The site runs on Vercel, and the server is one function there. [`api/index.ts`](../api/index.ts) starts the same Fastify app as `npm run api`, so there is no second version of the rules.
+
+Visitors come through a proxy. So the function uses [`trustProxy`](https://fastify.dev/docs/latest/Reference/Server/#trustproxy), or all of them would share one limit. Vercel can run several copies of the function, and each has its own memory. So the limit of 60 requests a minute counts for each copy.
