@@ -6,6 +6,8 @@ interface Options {
   read: Reader;
   requestsPerMinute: number;
   logger?: boolean;
+  /** Takes the address of a visitor from the header that the proxy sets. */
+  isBehindProxy?: boolean;
 }
 
 const body = {
@@ -16,8 +18,9 @@ const body = {
 } as const;
 
 export async function createApp(options: Options): Promise<FastifyInstance> {
-  const { read, requestsPerMinute, logger = false } = options;
+  const { read, requestsPerMinute, logger = false, isBehindProxy = false } = options;
   const app = Fastify({
+    trustProxy: isBehindProxy,
     // What people check is their own business: the address of a page is never written down.
     logger: logger ? { serializers: { req: ({ method, url }) => ({ method, url }) } } : false,
     bodyLimit: 4096,
